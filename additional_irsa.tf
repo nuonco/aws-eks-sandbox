@@ -6,8 +6,9 @@ module "additional_irsa" {
   source  = "terraform-aws-modules/iam/aws//modules/iam-role-for-service-accounts-eks"
   version = "~> 5.0"
 
-  role_name             = each.value.role_name
-  attach_ebs_csi_policy = false
+  role_name                     = each.value.role_name
+  role_permissions_boundary_arn = local.workload_boundary_arn
+  attach_ebs_csi_policy         = false
 
   oidc_providers = {
     k8s = {

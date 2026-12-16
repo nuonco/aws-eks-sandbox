@@ -62,6 +62,9 @@ module "eks" {
   vpc_id     = data.aws_vpc.vpc.id
   subnet_ids = local.subnets.private.ids
 
+  iam_role_permissions_boundary      = local.workload_boundary_arn
+  node_iam_role_permissions_boundary = local.workload_boundary_arn
+
   create_kms_key = false
   cluster_encryption_config = {
     provider_key_arn = aws_kms_key.eks.arn
@@ -90,6 +93,10 @@ module "eks" {
   enable_cluster_creator_admin_permissions = false
 
   node_security_group_additional_rules = {}
+
+  eks_managed_node_group_defaults = {
+    iam_role_permissions_boundary = local.workload_boundary_arn
+  }
 
   eks_managed_node_groups = {
     default = {

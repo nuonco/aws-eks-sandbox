@@ -37,3 +37,13 @@ variable "nuon_id" {
   type        = string
   description = "The nuon id for this install. Used for naming purposes."
 }
+
+variable "workload_boundary_arn" {
+  type        = string
+  description = "ARN of the permissions boundary to set on every IAM role this module creates. Empty means no boundary."
+  default     = ""
+}
+
+locals {
+  workload_boundary_arn = var.workload_boundary_arn != "" ? var.workload_boundary_arn : null
+}

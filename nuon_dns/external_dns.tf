@@ -18,7 +18,8 @@ module "external_dns_irsa" {
   source  = "terraform-aws-modules/iam/aws//modules/iam-role-for-service-accounts-eks"
   version = "~> 5.0"
 
-  role_name = "external-dns-${var.nuon_id}"
+  role_name                     = "external-dns-${var.nuon_id}"
+  role_permissions_boundary_arn = local.workload_boundary_arn
 
   attach_external_dns_policy = true
   external_dns_hosted_zone_arns = [
