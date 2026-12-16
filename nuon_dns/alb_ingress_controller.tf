@@ -9,7 +9,8 @@ module "alb_controller_irsa" {
   source  = "terraform-aws-modules/iam/aws//modules/iam-role-for-service-accounts-eks"
   version = "~> 5.0"
 
-  role_name = "alb-controller-${var.nuon_id}"
+  role_name                     = "alb-controller-${var.nuon_id}"
+  role_permissions_boundary_arn = local.workload_boundary_arn
 
   create_role                            = true
   attach_load_balancer_controller_policy = true

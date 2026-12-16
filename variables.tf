@@ -23,6 +23,8 @@ locals {
     maintenance_iam_role_name = split("/", var.maintenance_iam_role_arn)[length(split("/", var.maintenance_iam_role_arn)) - 1]
     break_glass_iam_role_name = var.break_glass_iam_role_arn != "" ? split("/", var.break_glass_iam_role_arn)[length(split("/", var.break_glass_iam_role_arn)) - 1] : ""
   }
+
+  workload_boundary_arn = var.workload_boundary_arn != "" ? var.workload_boundary_arn : null
 }
 
 #
@@ -347,6 +349,12 @@ variable "nuon_id" {
 variable "region" {
   type        = string
   description = "The region to launch the cluster in."
+}
+
+variable "workload_boundary_arn" {
+  type        = string
+  description = "ARN of the permissions boundary to set on every IAM role this sandbox creates. Empty means no boundary."
+  default     = ""
 }
 
 # DNS

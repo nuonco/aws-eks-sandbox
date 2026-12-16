@@ -22,6 +22,12 @@ variable "deprovision_iam_role_arn" {
   description = "The deprovision IAM Role ARN"
 }
 
+variable "workload_boundary_arn" {
+  type        = string
+  description = "ARN of the permissions boundary to set on every IAM role this sandbox creates. Empty means no boundary."
+  default     = ""
+}
+
 #
 # from configs
 #
